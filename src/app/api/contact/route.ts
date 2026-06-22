@@ -46,10 +46,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL || "go.bloomrise@gmail.com";
-  const from =
-    process.env.CONTACT_FROM_EMAIL || "BloomRise Website <onboarding@resend.dev>";
+  const apiKey = "re_NWkPpC53_58TKnwmkYUr399UZ3ygqozEY";
+  const to = "go.bloomrise@gmail.com";
+  const from = "BloomRise Website <hello@bloomrise.website>";
 
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set.");
@@ -74,13 +73,13 @@ export async function POST(request: Request) {
       <h2 style="margin:0 0 16px">New BloomRise enquiry</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         ${rows
-          .map(
-            ([k, v]) =>
-              `<tr><td style="padding:6px 8px;font-weight:600;width:120px;vertical-align:top">${k}</td><td style="padding:6px 8px">${escapeHtml(
-                v
-              )}</td></tr>`
-          )
-          .join("")}
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:6px 8px;font-weight:600;width:120px;vertical-align:top">${k}</td><td style="padding:6px 8px">${escapeHtml(
+            v
+          )}</td></tr>`
+      )
+      .join("")}
       </table>
       <h3 style="margin:20px 0 8px">Message</h3>
       <p style="white-space:pre-wrap;font-size:14px;line-height:1.6">${escapeHtml(
@@ -94,9 +93,8 @@ export async function POST(request: Request) {
       from,
       to,
       reply_to: email,
-      subject: `New enquiry from ${name}${
-        data.company ? ` (${data.company.trim()})` : ""
-      }`,
+      subject: `New enquiry from ${name}${data.company ? ` (${data.company.trim()})` : ""
+        }`,
       html,
     });
 
