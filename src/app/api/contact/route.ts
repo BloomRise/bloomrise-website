@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
-      replyTo: email,
+      reply_to: email,
       subject: `New enquiry from ${name}${
         data.company ? ` (${data.company.trim()})` : ""
       }`,

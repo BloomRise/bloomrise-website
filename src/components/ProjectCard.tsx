@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 
@@ -15,14 +16,26 @@ export function ProjectCard({ project }: { project: Project }) {
       rel="noopener noreferrer"
       className="surface-card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-glow"
     >
-      {/* mockup banner — geometric, brand-inspired (no stock photos) */}
+      {/* project preview image */}
       <div
-        className={`relative flex h-44 items-center justify-center bg-gradient-to-br ${accents[project.accent]} grid-overlay`}
+        className={`relative h-44 overflow-hidden bg-gradient-to-br ${accents[project.accent]} grid-overlay`}
       >
-        <div className="absolute inset-0 bg-bg-card/40" />
-        <span className="relative z-10 px-6 text-center text-lg font-bold tracking-tight text-ink-primary">
-          {project.title}
-        </span>
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-bg-card/40" />
+            <span className="relative z-10 flex h-full items-center justify-center px-6 text-center text-lg font-bold tracking-tight text-ink-primary">
+              {project.title}
+            </span>
+          </>
+        )}
         <span className="absolute right-4 top-4 z-10 rounded-full border border-white/10 bg-bg-base/60 px-3 py-1 text-xs text-ink-secondary backdrop-blur">
           {project.category}
         </span>

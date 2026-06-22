@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -30,16 +31,24 @@ export default function PortfolioPage() {
           <Reveal key={project.slug} delay={i * 0.05}>
             <article className="surface-card grid gap-0 overflow-hidden lg:grid-cols-2">
               {/* visual */}
-              <div className="relative flex min-h-[260px] items-center justify-center bg-gradient-to-br from-brand-purple/20 via-brand-blue/10 to-brand-cyan/20 grid-overlay">
-                <div className="absolute inset-0 bg-bg-card/30" />
-                <div className="relative z-10 px-8 text-center">
-                  <span className="block text-2xl font-bold tracking-tight text-ink-primary">
-                    {project.title}
-                  </span>
-                  <span className="mt-2 inline-block rounded-full border border-white/10 bg-bg-base/60 px-3 py-1 text-xs text-ink-secondary backdrop-blur">
-                    {project.category}
-                  </span>
-                </div>
+              <div className="group relative min-h-[260px] overflow-hidden bg-gradient-to-br from-brand-purple/20 via-brand-blue/10 to-brand-cyan/20">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-bg-card/30 grid-overlay" />
+                )}
+                {/* overlay gradient for readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                {/* category badge */}
+                <span className="absolute right-4 top-4 z-10 rounded-full border border-white/10 bg-black/50 px-3 py-1 text-xs text-white backdrop-blur">
+                  {project.category}
+                </span>
               </div>
 
               {/* content */}

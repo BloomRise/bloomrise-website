@@ -4,7 +4,7 @@ export const SITE = {
   description:
     "BloomRise helps businesses grow through software development, AI automation, website development and digital growth solutions.",
   url: "https://bloomrise.website",
-  email: "go.bloomrise@gmail.com",
+  email: "hello@bloomrise.website",
   instagram: "https://instagram.com/bloomriseofficial",
   instagramHandle: "@bloomriseofficial",
 };

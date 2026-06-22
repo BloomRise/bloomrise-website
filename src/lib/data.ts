@@ -218,6 +218,7 @@ export type Project = {
   features: string[];
   link: string;
   accent: "blue" | "purple" | "cyan";
+  image?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -236,6 +237,7 @@ export const PROJECTS: Project[] = [
     ],
     link: "https://anytime-fitness-nine.vercel.app/",
     accent: "blue",
+    image: "/Anytime-Fitness.png",
   },
   {
     slug: "bloomrise-dental-ai-assistant",
@@ -252,6 +254,7 @@ export const PROJECTS: Project[] = [
     ],
     link: "https://bloomrise-dental-ai-assistant-demo.vercel.app/",
     accent: "purple",
+    image: "/Bloomrise-Dentail.png",
   },
   {
     slug: "bloomrise-restaurant",
@@ -268,6 +271,7 @@ export const PROJECTS: Project[] = [
     ],
     link: "https://bloomrise-restaurant.vercel.app/",
     accent: "cyan",
+    image: "/Bloomrise-Restaurant.png",
   },
 ];
 
